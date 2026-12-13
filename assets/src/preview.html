@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floating terminal — mockup</title>
+<style>
+  :root {
+    --canvas: #0e1116;
+    --chrome: #161a20;
+    --surface: #1b2027;
+    --border: #2a303a;
+    --foreground: #d7dce4;
+    --muted: #8b93a1;
+    --dim: #5f6875;
+    --accent: #7aa2f7;
+    --green: #9ece6a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 880px; height: 540px; overflow: hidden; }
+  body {
+    background: var(--canvas);
+    color: var(--foreground);
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  .mono { font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; }
+
+  /* The work behind the float, at rest. */
+  .app { display: flex; width: 100%; height: 100%; }
+  .side {
+    width: 184px; flex: none; background: var(--chrome);
+    border-right: 1px solid var(--border); padding: 10px 10px; font-size: 11px;
+  }
+  .side .head { display: flex; gap: 6px; color: var(--dim); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+  .space { display: flex; align-items: center; gap: 7px; padding: 5px 6px; border-radius: 5px; color: var(--muted); }
+  .space.on { background: var(--surface); color: var(--foreground); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); flex: none; }
+  .dot.a { background: #6ea8fe; } .dot.b { background: #e0af68; } .dot.c { background: #9ece6a; }
+  .side .agent { margin-left: auto; font-size: 9px; color: var(--dim); }
+
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .tabs { height: 34px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 10px; background: var(--chrome); border-bottom: 1px solid var(--border); font-size: 11px; }
+  .tab { padding: 4px 9px; border-radius: 5px; color: var(--muted); }
+  .tab.on { background: var(--surface); color: var(--foreground); }
+  .tabs .file { margin-left: auto; color: var(--dim); }
+
+  .panes { flex: 1; display: flex; gap: 6px; padding: 6px; }
+  .pane { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 11px; line-height: 1.75; color: var(--dim); white-space: pre; overflow: hidden; }
+  .pane .f { color: #3b434f; }
+
+  /* The float. */
+  .scrim { position: absolute; inset: 0; background: rgba(6, 8, 12, .52); }
+  .dialog {
+    position: absolute; left: 198px; top: 108px; width: 484px; height: 324px;
+    background: #12161c; border: 1px solid var(--border); border-radius: 9px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .bar {
+    height: 32px; flex: none; display: flex; align-items: center; gap: 8px;
+    padding: 0 10px; background: var(--chrome); border-bottom: 1px solid var(--border);
+    font-size: 12px; color: var(--foreground);
+  }
+  .bar .program { color: var(--dim); flex: none; }
+  .bar .label { font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .keys { display: flex; gap: 4px; flex: none; }
+  .bar .btn {
+    width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center;
+    justify-content: center; color: var(--muted); font-size: 13px; line-height: 1;
+  }
+  .term {
+    flex: 1; padding: 10px 12px; font-family: "SF Mono", "JetBrains Mono", Menlo, monospace;
+    font-size: 12.5px; line-height: 1.55; color: var(--foreground); white-space: pre; overflow: hidden;
+  }
+  .term .p { color: var(--green); }
+  .term .path { color: var(--accent); }
+  .term .cmd { color: var(--foreground); }
+  .term .out { color: var(--muted); }
+  .term .cursor { display: inline-block; width: 7px; height: 14px; background: #c8d0dc; vertical-align: -2px; }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="side">
+      <div class="head"><span>Spaces</span></div>
+      <div class="space on"><span class="dot a"></span>herdr-float-term<span class="agent">1</span></div>
+      <div class="space"><span class="dot b"></span>herdr-jot</div>
+      <div class="space"><span class="dot c"></span>herdr-ghub<span class="agent">●</span></div>
+      <div class="space"><span class="dot"></span>website</div>
+    </div>
+    <div class="main">
+      <div class="tabs">
+        <span class="tab on">1 shell</span>
+        <span class="tab">2 claude</span>
+        <span class="tab">3 tests</span>
+        <span class="file">Files · Changes</span>
+      </div>
+      <div class="panes">
+        <div class="pane mono"><span class="f">~/Projects/herdr-float-term</span>
+$ npm test
+
+<span class="f">✔ eslint passes on the whole repo
+✔ the same key puts it away
+✔ pressing again brings the same shell</span>
+<span class="f">ℹ pass 24</span>
+<span class="f">$ </span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scrim"></div>
+  <div class="dialog">
+    <div class="bar">
+      <span class="program">Shell</span>
+      <span class="label">~/Projects/herdr-float-term</span>
+      <span class="keys">
+        <span class="btn">−</span>
+        <span class="btn">↗</span>
+        <span class="btn">✕</span>
+      </span>
+    </div>
+    <div class="term"><span class="p">~/Projects/herdr-float-term</span> <span class="cmd">git status</span>
+<span class="out">On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean</span>
+<span class="p">~/Projects/herdr-float-term</span> <span class="cursor"></span></div>
+  </div>
+</body>
+</html>
